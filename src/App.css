@@ -1,0 +1,120 @@
+/* ── CSS Custom Properties (Dark Theme) ── */
+:root {
+  /* Backgrounds */
+  --bg: #080a10;
+  --surface: #0f1117;
+  --surface-2: #13161f;
+  --surface-hover: #181c28;
+  --input-bg: #0b0d14;
+
+  /* Borders */
+  --border: #1c2030;
+  --border-hover: #2a2f45;
+  --border-focus: #4f6ef7;
+
+  /* Text */
+  --text-primary: #eaecf4;
+  --text-muted: #7c82a0;
+  --text-subtle: #484e68;
+  --text-placeholder: #353a52;
+
+  /* Accent (indigo-blue) */
+  --accent: #4f6ef7;
+  --accent-hover: #6b85f8;
+  --accent-subtle: rgba(79, 110, 247, 0.08);
+  --accent-border: rgba(79, 110, 247, 0.22);
+  --accent-glow: rgba(79, 110, 247, 0.18);
+  --accent-glow-strong: rgba(79, 110, 247, 0.35);
+
+  /* Error */
+  --error: #f87171;
+  --error-subtle: rgba(248, 113, 113, 0.07);
+  --error-border: rgba(248, 113, 113, 0.18);
+
+  /* Skeleton */
+  --skeleton-from: #181c28;
+  --skeleton-to: #1f2438;
+
+  /* Shadows */
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.5), 0 8px 32px rgba(0, 0, 0, 0.35);
+  --shadow-card-hover: 0 1px 3px rgba(0, 0, 0, 0.6), 0 16px 48px rgba(0, 0, 0, 0.45);
+  --shadow-btn: 0 0 0 0px var(--accent-glow-strong);
+  --shadow-btn-hover: 0 0 20px 4px var(--accent-glow-strong), 0 4px 16px rgba(79, 110, 247, 0.4);
+}
+
+/* ── Reset & Base ── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text-primary);
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.6;
+  min-height: 100vh;
+  /* Subtle radial ambient glow in the background */
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(79, 110, 247, 0.07) 0%, transparent 70%);
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.app {
+  min-height: 100vh;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-hover);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-subtle);
+}
+
+/* ── Focus visible ── */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ── Entrance animation ── */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
